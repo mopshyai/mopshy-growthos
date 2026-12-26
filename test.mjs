@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import {createServer} from 'node:http';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
+const html=readFileSync(new URL('./revshare-simulator/index.html',import.meta.url),'utf8');
 let count=0;function check(name,fn){fn();count++;console.log('PASS '+name)}
 const sandbox={};vm.createContext(sandbox);vm.runInContext(html.match(/function calculate\([\s\S]*?\n}/)[0],sandbox);
 const base={mode:'hotel',bookings:10,bookingValue:500,leads:100,rate:5,jobValue:350,commission:20,setup:0};
@@ -52,7 +52,7 @@ await ev("document.getElementById('setup').value=250;update();document.getElemen
 for(const [id,max,min] of [['bookings',200,0],['bookingValue',5000,0],['commission',25,15],['leads',2000,0],['rate',100,0],['jobValue',5000,0],['setup',5000,0]]){for(const [value,expected] of [[-1,min],[99999,max]])assert.equal(await ev(`(()=>{const e=document.getElementById('${id}');e.value=${value};e.dispatchEvent(new Event('input'));return +e.value})()`),expected);check('native bounds '+id,()=>{})}
 await ev("document.getElementById('hotelTab').focus()");await key('End',35);assert.equal(await ev('document.activeElement.id'),'localTab');await key('Home',36);assert.equal(await ev('document.activeElement.id'),'hotelTab');check('Home End tab keyboard',()=>{});
 const ax=(await c('Accessibility.getFullAXTree')).nodes;check('active panel sliders have accessible names',()=>{const sliders=ax.filter(n=>n.role?.value==='slider');assert.equal(sliders.length,4);sliders.forEach(n=>assert.ok(n.name.value))});
-await c('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});await navigateReady(new URL('./index.html',import.meta.url).href);assert.equal(await ev("document.getElementById('gross').textContent"),'$5,000.00');check('offline file URL default',()=>{});
+await c('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});await navigateReady(new URL('./revshare-simulator/index.html',import.meta.url).href);assert.equal(await ev("document.getElementById('gross').textContent"),'$5,000.00');check('offline file URL default',()=>{});
 await ev("document.getElementById('localTab').click();for(const [id,v] of Object.entries({leads:1,rate:1,jobValue:25,setup:500})){const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input'))}");
 const displayed=await ev("Object.fromEntries(['gross','fee','remaining','setupResult','total','after'].map(id=>[id,document.getElementById(id).textContent]))");
 check('offline interactive quarter-dollar + $500 setup display reconciliation',()=>assert.deepEqual(displayed,{gross:'$0.25',fee:'$0.03',remaining:'$0.22',setupResult:'$500.00',total:'$500.03',after:'-$499.78'}));
