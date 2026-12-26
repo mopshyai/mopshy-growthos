@@ -1,0 +1,8 @@
+{
+  "path": "deliverables/revshare-simulator/index.html",
+  "passed": true,
+  "checks": [
+    "exists_and_nonempty (8931 bytes)"
+  ],
+  "errors": []
+}

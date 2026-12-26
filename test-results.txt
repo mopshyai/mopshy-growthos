@@ -1,0 +1,48 @@
+PASS hotel defaults and separate comparison
+PASS local defaults
+PASS zero recovery {"bookings":0}
+PASS zero recovery {"bookingValue":0}
+PASS zero recovery {"mode":"local","leads":0}
+PASS zero recovery {"mode":"local","rate":0}
+PASS zero recovery {"mode":"local","jobValue":0}
+PASS hotel maximum and 10/90 split
+PASS local maximum and 10/90 split
+PASS commission endpoints never increase revenue
+PASS quarter-dollar fee rounded once and reconciled
+PASS hotel explicit $500 setup
+PASS local explicit $500 setup
+PASS cent reconciliation over fractional cases
+PASS no external assets forms audio
+PASS loopback HTTP 200 / HTML exact match
+PASS HTTP served requested artifact
+Browser: Chrome/159.0.8154.113
+PASS 360 hotel default and setup zero
+PASS 360 keyboard tab selection and isolated comparison
+PASS 360 keyboard slider update
+PASS 360 local no overflow
+PASS 360 click switching, retained setup, hotel no overflow
+PASS 740 hotel default and setup zero
+PASS 740 keyboard tab selection and isolated comparison
+PASS 740 keyboard slider update
+PASS 740 local no overflow
+PASS 740 click switching, retained setup, hotel no overflow
+PASS 1440 hotel default and setup zero
+PASS 1440 keyboard tab selection and isolated comparison
+PASS 1440 keyboard slider update
+PASS 1440 local no overflow
+PASS 1440 click switching, retained setup, hotel no overflow
+PASS native bounds bookings
+PASS native bounds bookingValue
+PASS native bounds commission
+PASS native bounds leads
+PASS native bounds rate
+PASS native bounds jobValue
+PASS native bounds setup
+PASS Home End tab keyboard
+PASS active panel sliders have accessible names
+PASS offline file URL default
+PASS offline interactive quarter-dollar + $500 setup display reconciliation
+PASS offline keyboard update after file load
+PASS no page exceptions
+PASS no external page requests
+TOTAL 46 checks passed
